@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/acemk/bluetooth.koplugin/compare/v0.5.0...v0.6.0) (2026-12-30)
+
+
+### Features
+
+* type with Bluetooth keyboards in KOReader's text fields ([011b8ab](https://github.com/acemk/bluetooth.koplugin/commit/011b8ab4c39c2829a958707f931a417d17cba7aa))
+
 ## [0.5.0](https://github.com/ghepting/bluetooth.koplugin/compare/v0.4.0...v0.5.0) (2026-12-02)
 
 
