@@ -40,6 +40,14 @@ describe("BluetoothPlugin", function()
         }
     end)
 
+    it("checks this fork's releases for updates and the changelog", function()
+        local Updater = require("src/updater")
+
+        assert.are.equal("acemk/bluetooth.koplugin", Updater.REPO)
+        assert.are.equal("https://api.github.com/repos/acemk/bluetooth.koplugin/releases/latest", Updater.API)
+        assert.are.equal("https://api.github.com/repos/acemk/bluetooth.koplugin/releases?per_page=100", Updater.RELEASES)
+    end)
+
     it("fills in every default when nothing is saved", function()
         local instance = newPlugin()
         for key, value in pairs(BluetoothPlugin.default_settings) do

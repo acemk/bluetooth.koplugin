@@ -20,6 +20,12 @@ local Log = require("src/lib/bluetooth/log")
 local Updater = require("src/updater")
 local Version = require("src/version")
 
+-- This fork publishes its own releases. src/updater.lua is synced from ShelfSpace and must not be edited
+-- (CI checks it), so the repository it asks is set here, before anything reads it.
+Updater.REPO = "acemk/bluetooth.koplugin"
+Updater.API = "https://api.github.com/repos/" .. Updater.REPO .. "/releases/latest"
+Updater.RELEASES = "https://api.github.com/repos/" .. Updater.REPO .. "/releases?per_page=100"
+
 local SETTINGS_KEY = "bluetooth_plugin"
 
 local default_settings = {

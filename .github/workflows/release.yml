@@ -22,8 +22,10 @@ jobs:
       - uses: googleapis/release-please-action@v5
         id: release
         with:
-          # A personal token, so the release PR's own checks run without approval.
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          # A personal token, so the release PR's own checks run without approval. Without one, the
+          # workflow's own token opens the release PR; its checks then don't start on their own, but
+          # main was checked just above.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || secrets.GITHUB_TOKEN }}
 
       - uses: actions/checkout@v7
         if: ${{ steps.release.outputs.release_created }}
