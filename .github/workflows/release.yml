@@ -2,10 +2,11 @@ name: Release
 
 # Keeps a "release vX.Y.Z" pull request up to date from the conventional commits on main.
 # Merging it tags the release, publishes it on GitHub and attaches bluetooth.koplugin.zip.
-# The checks run first and must pass.
+# The checks run first and must pass. "Run workflow" on the Actions tab starts it by hand.
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
